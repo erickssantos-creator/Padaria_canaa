@@ -1,0 +1,257 @@
+/* =========================================================================
+   EFEITOS VISUAIS EM CSS PURO (ANIMAÇÕES, BRILHO, HOVER TÁTIL E REVEAL)
+========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #FFFFFF;
+  color: #1F1A17;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: #7E1919;
+  color: #FFFFFF;
+}
+
+/* Barra de rolagem discreta */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CCC0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7E1919;
+}
+
+.sem-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sem-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 1. Pulso suave no ponto verde de "Aberta agora" */
+@keyframes pulsoStatus {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 111, 64, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(46, 111, 64, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 111, 64, 0);
+  }
+}
+
+.ponto-vivo {
+  animation: pulsoStatus 2.2s infinite;
+}
+
+/* 2. Efeito Ken Burns (movimento cinematográfico lento no banner principal) */
+@keyframes movimentoBanner {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-animado {
+  animation: movimentoBanner 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3. Entrada suave do texto do Hero */
+@keyframes surgirHero {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-conteudo-entrada {
+  animation: surgirHero 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4. Revelação progressiva ao rolar a página */
+.revelar {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5. Cabeçalho com sombra dinâmica ao rolar */
+.cabecalho-fixo {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.cabecalho-fixo.rolado {
+  box-shadow: 0 10px 30px -15px rgba(31, 26, 23, 0.14);
+  background-color: rgba(255, 255, 255, 0.98);
+}
+
+/* 6. Emblema central CANAÃ com brilho dourado sutil */
+.emblema-canaa {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.emblema-canaa:hover {
+  transform: translateY(2px);
+  box-shadow: 0 14px 28px -8px rgba(126, 25, 25, 0.45);
+}
+
+/* 7. Sublinhado animado nos links do menu */
+.link-menu {
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.link-menu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: #7E1919;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-menu:hover::after {
+  width: 100%;
+}
+
+/* 8. Efeito de reflexo luminoso (shimmer) nos botões principais */
+.btn-brilho {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.btn-brilho::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-brilho:hover::after {
+  left: 145%;
+}
+
+.btn-brilho:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px -8px rgba(31, 26, 23, 0.28);
+}
+
+.btn-brilho:active {
+  transform: scale(0.98);
+}
+
+/* 9. Botões táteis secundários */
+.btn-tatil {
+  transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-tatil:hover {
+  transform: translateY(-1px);
+}
+
+.btn-tatil:active {
+  transform: scale(0.97);
+}
+
+/* 10. Cartões de Balcão e Produtos com elevação e zoom na foto */
+.card-balcao-flutuante {
+  background: #FFFFFF;
+  border: 1px solid #E6DFD5;
+  box-shadow: 0 18px 42px -18px rgba(31, 26, 23, 0.14);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.card-balcao-flutuante:hover {
+  transform: translateY(-3px);
+  border-color: #D5C3AA;
+  box-shadow: 0 24px 48px -18px rgba(31, 26, 23, 0.19);
+}
+
+.card-produto {
+  background: #FFFFFF;
+  border: 1px solid #E6DFD5;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.card-produto:hover {
+  transform: translateY(-4px);
+  border-color: #C88A2B;
+  box-shadow: 0 18px 36px -14px rgba(31, 26, 23, 0.14);
+}
+
+.card-produto .foto-produto {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-produto:hover .foto-produto {
+  transform: scale(1.055);
+}
+
+/* 11. Gaveta lateral da sacola com transição suave */
+.gaveta-oculta {
+  transform: translateX(100%);
+}
+
+.gaveta-visivel {
+  transform: translateX(0%);
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Padaria e Mini-Mercado Canaã — O pão nosso de cada dia | Mauá, SP</title>
+  <meta name="description" content="Padaria e Mini-Mercado Canaã na Rua Filomena Raquel Cisoto Gonçalves, 97 - Mauá, SP. Pão francês quentinho toda hora, frios fatiados na hora, bolos caseiros e mini-mercado." />
+  <meta name="theme-color" content="#7E1919" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papel: '#FFFFFF', creme: '#FAF8F5', linho: '#F3EFEA', borda: '#E6DFD5',
+            espresso: '#1F1A17', argila: '#686058', bordo: '#7E1919', bordoHover: '#631212',
+            trigo: '#C88A2B', trigoHover: '#B37820', trigoSuave: '#FBF5EA', salvia: '#2E6F40'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-papel text-espresso min-h-screen flex flex-col pb-16 md:pb-0">
+
+  <!-- 1. FAIXA SUPERIOR -->
+  <div class="bg-creme border-b border-borda text-[11px] sm:text-xs text-argila">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 truncate">
+        <span id="pontoStatus" class="w-2 h-2 rounded-full bg-salvia ponto-vivo shrink-0"></span>
+        <span id="textoStatus" class="font-semibold text-espresso truncate">Aberta agora • Mauá, SP</span>
+        <span class="hidden sm:inline text-borda">|</span>
+        <span id="textoFornadaTopo" class="hidden sm:inline truncate">
+          Fornada: <strong class="text-bordo font-bold">Pão francês quentinho saindo agora</strong>
+        </span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="#sec-localizacao" class="hidden md:inline-flex items-center gap-1.5 hover:text-bordo transition-colors">
+          <svg class="w-3.5 h-3.5 text-bordo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Rua Filomena R. C. Gonçalves, 97</span>
+        </a>
+        <button type="button" onclick="abrirPainelBalcao()" class="text-argila hover:text-bordo font-semibold transition-colors cursor-pointer">Balcão / Preços</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CABEÇALHO -->
+  <header id="cabecalhoPrincipal" class="cabecalho-fixo sticky top-0 z-40 bg-papel/95 backdrop-blur-md border-b border-borda">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 sm:h-[88px] flex items-center justify-between gap-4">
+      <nav aria-label="Menu Esquerdo" class="hidden lg:flex items-center gap-7 text-[11px] font-bold uppercase tracking-[0.15em] text-espresso/85 flex-1">
+        <a href="#sec-balcao" class="link-menu hover:text-bordo transition-colors">Pães &amp; Frios</a>
+        <a href="#sec-vitrine" onclick="filtrarPorCategoria('todos')" class="link-menu hover:text-bordo transition-colors">Padaria</a>
+        <a href="#sec-vitrine" onclick="filtrarPorCategoria('mercado')" class="link-menu hover:text-bordo transition-colors">Mini-Mercado</a>
+      </nav>
+
+      <div class="flex lg:hidden items-center flex-1">
+        <a href="#sec-balcao" class="text-[11px] font-bold uppercase tracking-wider text-espresso hover:text-bordo">Pães &amp; Frios</a>
+      </div>
+
+      <a href="#topo" class="relative flex flex-col items-center justify-center shrink-0">
+        <div class="emblema-canaa bg-bordo text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-b-2xl shadow-md border-x border-b border-trigo/40 flex flex-col items-center">
+          <span class="text-[8.5px] sm:text-[9px] uppercase tracking-[0.24em] text-trigoSuave/90 font-semibold">Padaria &amp; Mini-Mercado</span>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider leading-tight mt-0.5">CANAÃ</span>
+          <span class="font-serif italic text-[10px] text-trigoSuave/95 tracking-wide">O pão nosso de cada dia</span>
+        </div>
+      </a>
+
+      <div class="flex items-center justify-end gap-6 flex-1">
+        <nav aria-label="Menu Direito" class="hidden lg:flex items-center gap-7 text-[11px] font-bold uppercase tracking-[0.15em] text-espresso/85">
+          <a href="#sec-encomenda" class="link-menu hover:text-bordo transition-colors">Encomendas</a>
+          <a href="#sec-localizacao" class="link-menu hover:text-bordo transition-colors">Localização</a>
+        </nav>
+        <button type="button" onclick="abrirSacola()" aria-label="Abrir sua sacola" class="btn-tatil inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-espresso hover:bg-bordo text-white text-xs font-bold tracking-wide shadow-xs cursor-pointer">
+          <svg class="w-4 h-4 text-trigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="hidden sm:inline">Sacola</span>
+          <span id="contadorSacolaTopo" class="min-w-[20px] h-[20px] px-1.5 rounded-full bg-trigo text-espresso text-[11px] font-extrabold inline-flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. BANNER (foto clara, sem filtro escuro por cima) -->
+  <section id="topo" class="relative w-full overflow-hidden bg-espresso">
+    <img
+      src="https://images.pexels.com/photos/29349524/pexels-photo-29349524/free-photo-of-freshly-baked-bread-rolls-in-vietnamese-bakery.jpeg?auto=compress&cs=tinysrgb&w=1800"
+      onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1118332/pexels-photo-1118332.jpeg?auto=compress&cs=tinysrgb&w=1800';"
+      alt="Pães dourados e quentinhos em cestas de padaria"
+      fetchpriority="high"
+      class="hero-animado w-full h-[430px] sm:h-[500px] lg:h-[530px] object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/45 to-espresso/25"></div>
+
+    <div class="absolute inset-0 flex items-center justify-center px-4 sm:px-6 text-center pb-8">
+      <div class="hero-conteudo-entrada max-w-2xl space-y-5">
+        <div class="flex items-center justify-center gap-3 text-trigoSuave/95 text-[10px] sm:text-xs font-bold uppercase tracking-[0.26em]">
+          <span class="w-8 sm:w-12 h-[1px] bg-trigo/80"></span>
+          <span>Fornada Fresca Todos os Dias</span>
+          <span class="w-8 sm:w-12 h-[1px] bg-trigo/80"></span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.12] tracking-tight">
+          O sabor do pão quentinho e a praticidade do seu bairro.
+        </h1>
+
+        <p class="text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed font-normal">
+          Pão francês crocante saindo toda hora, frios fatiados na hora, bolos caseiros e os itens essenciais de mini-mercado em Mauá.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#sec-vitrine" class="btn-brilho w-full sm:w-auto px-7 py-3.5 rounded-md bg-trigo hover:bg-trigoHover text-espresso text-xs font-extrabold uppercase tracking-[0.14em]">
+            Ver Produtos &amp; Preços
+          </a>
+          <button type="button" onclick="abrirWhatsAppDireto()" class="btn-tatil w-full sm:w-auto px-7 py-3.5 rounded-md bg-espresso/45 hover:bg-white hover:text-espresso border border-white/65 text-white text-xs font-bold uppercase tracking-[0.14em] backdrop-blur-xs cursor-pointer">
+            Pedir pelo WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CARTÕES DO BALCÃO (com foto) -->
+  <section id="sec-balcao" class="max-w-5xl w-full mx-auto px-4 sm:px-6 -mt-12 sm:-mt-14 relative z-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+
+      <!-- Card 1: Pão Francês -->
+      <div class="card-balcao-flutuante rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="-mx-5 -mt-5 sm:-mx-7 sm:-mt-7 h-36 overflow-hidden rounded-t-2xl">
+          <img
+            src="https://images.pexels.com/photos/2000511/pexels-photo-2000511.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Pãezinhos fresquinhos numa tábua de madeira"
+            loading="lazy"
+            onerror="this.parentElement.remove()"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="flex items-start justify-between gap-3 border-b border-borda pb-4">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-trigo block">Balcão de Pães</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso mt-0.5">Pão Francês Quentinho</h2>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[11px] text-argila block">Unidade</span>
+            <strong id="precoPaoUnidadeDisplay" class="font-serif text-lg sm:text-xl font-bold text-bordo">R$ 1,25</strong>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-semibold text-argila block">Ponto do pão:</span>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="selecionarPontoPao('Dourado', this)" class="btn-ponto btn-tatil py-2.5 px-3 rounded-lg text-xs font-bold bg-espresso text-white cursor-pointer">Dourado</button>
+            <button type="button" onclick="selecionarPontoPao('Moreno', this)" class="btn-ponto btn-tatil py-2.5 px-3 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso hover:border-trigo cursor-pointer">Moreno</button>
+            <button type="button" onclick="selecionarPontoPao('Claro', this)" class="btn-ponto btn-tatil py-2.5 px-3 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso hover:border-trigo cursor-pointer">Claro</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <span class="text-xs font-semibold text-argila block">Adicionar à sacola:</span>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="adicionarPaes(4)" class="btn-tatil py-2 rounded-lg bg-papel hover:bg-creme border border-borda hover:border-trigo text-xs font-bold text-espresso cursor-pointer">+ 4 pães</button>
+            <button type="button" onclick="adicionarPaes(6)" class="btn-tatil py-2 rounded-lg bg-papel hover:bg-creme border border-borda hover:border-trigo text-xs font-bold text-espresso cursor-pointer">+ 6 pães</button>
+            <button type="button" onclick="adicionarPaes(8)" class="btn-tatil py-2 rounded-lg bg-papel hover:bg-creme border border-borda hover:border-trigo text-xs font-bold text-espresso cursor-pointer">+ 8 pães</button>
+            <button type="button" onclick="adicionarPaes(10)" class="btn-tatil py-2 rounded-lg bg-papel hover:bg-creme border border-borda hover:border-trigo text-xs font-bold text-espresso cursor-pointer">+ 10 pães</button>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-1">
+            <div class="inline-flex items-center rounded-lg border border-borda bg-creme px-1 py-1 shrink-0">
+              <button type="button" onclick="alterarQtdCustomPao(-1)" aria-label="Diminuir quantidade de pães" class="w-7 h-7 rounded-md hover:bg-papel font-bold text-espresso cursor-pointer">-</button>
+              <span id="qtdCustomPaoDisplay" class="w-8 text-center text-xs font-extrabold text-espresso">5</span>
+              <button type="button" onclick="alterarQtdCustomPao(1)" aria-label="Aumentar quantidade de pães" class="w-7 h-7 rounded-md hover:bg-papel font-bold text-espresso cursor-pointer">+</button>
+            </div>
+            <button type="button" onclick="adicionarPaesCustom()" class="btn-brilho flex-1 py-2.5 px-4 rounded-lg bg-bordo hover:bg-bordoHover text-white text-xs font-bold tracking-wide cursor-pointer">
+              + Adicionar <span id="qtdBotaoPaoLabel">5 pães</span> (<span id="valorBotaoPaoLabel">R$ 6,25</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Queijos & Frios (preço por 100g) -->
+      <div class="card-balcao-flutuante rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="-mx-5 -mt-5 sm:-mx-7 sm:-mt-7 h-36 overflow-hidden rounded-t-2xl">
+          <img
+            src="https://images.pexels.com/photos/1927377/pexels-photo-1927377.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Queijos e frios fatiados"
+            loading="lazy"
+            onerror="this.parentElement.remove()"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="flex items-start justify-between gap-3 border-b border-borda pb-4">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-trigo block">Fatiados na Hora</span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso mt-0.5">Queijos &amp; Frios</h2>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="text-[11px] text-argila block">Preço por 100g</span>
+            <strong id="precoKgFrioDisplay" class="font-serif text-lg sm:text-xl font-bold text-bordo">R$ 4,49</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="selecionarFrio('mussarela', this)" class="btn-frio btn-tatil py-2.5 px-2.5 rounded-lg text-xs font-bold bg-espresso text-white cursor-pointer">Mussarela</button>
+          <button type="button" onclick="selecionarFrio('presunto', this)" class="btn-frio btn-tatil py-2.5 px-2.5 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso hover:border-trigo cursor-pointer">Presunto</button>
+          <button type="button" onclick="selecionarFrio('mortadela', this)" class="btn-frio btn-tatil py-2.5 px-2.5 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso hover:border-trigo cursor-pointer">Mortadela</button>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" onclick="selecionarPeso(100, this)" class="btn-peso btn-tatil py-2.5 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso cursor-pointer">100g</button>
+            <button type="button" onclick="selecionarPeso(200, this)" class="btn-peso btn-tatil py-2.5 rounded-lg text-xs font-bold bg-trigoSuave border border-trigo text-espresso cursor-pointer">200g</button>
+            <button type="button" onclick="selecionarPeso(300, this)" class="btn-peso btn-tatil py-2.5 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso cursor-pointer">300g</button>
+            <button type="button" onclick="selecionarPeso(500, this)" class="btn-peso btn-tatil py-2.5 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso cursor-pointer">500g</button>
+            <button type="button" onclick="selecionarPeso(1000, this)" class="btn-peso btn-tatil py-2.5 rounded-lg text-xs font-semibold bg-papel border border-borda text-espresso cursor-pointer">1 kg</button>
+          </div>
+          <button type="button" onclick="adicionarFrioSacola()" class="btn-brilho w-full px-5 py-3 rounded-lg bg-bordo hover:bg-bordoHover text-white text-xs font-bold tracking-wide cursor-pointer">
+            + Adicionar (<span id="valorPorcaoFrioDisplay">R$ 8,98</span>)
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. VITRINE -->
+  <main id="sec-vitrine" class="revelar flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-7">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-espresso">Padaria, Confeitaria &amp; Mini-Mercado</h2>
+
+      <div class="relative w-full md:w-72">
+        <svg class="w-4 h-4 text-argila absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" id="campoBusca" oninput="renderizarVitrine()" placeholder="Buscar pão, bolo, café, leite..." aria-label="Buscar produtos" class="w-full pl-10 pr-8 py-2.5 rounded-full bg-creme border border-borda text-xs sm:text-sm text-espresso placeholder:text-argila/65 focus:outline-none focus:border-trigo transition-colors" />
+        <button type="button" id="btnLimparBusca" onclick="limparBusca()" aria-label="Limpar busca" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-argila hover:text-bordo cursor-pointer">✕</button>
+      </div>
+    </div>
+
+    <div id="barraFiltros" class="flex items-center gap-2 overflow-x-auto sem-scroll pb-1"></div>
+    <div id="gradeProdutos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- 6. SOB ENCOMENDA (nova imagem) -->
+  <section id="sec-encomenda" class="revelar bg-creme border-y border-borda py-14 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-trigo block">Sob Encomenda</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">Bolos caseiros fofinhos assados para a sua mesa.</h2>
+          <p class="text-sm text-argila leading-relaxed">
+            Vai receber visitas ou preparar o café da tarde? Escolha o sabor do seu bolo inteiro ou uma assadeira de pão de queijo e combine o horário de retirada direto no nosso WhatsApp.
+          </p>
+
+          <div class="rounded-2xl overflow-hidden border border-borda shadow-sm aspect-[16/10] bg-papel group">
+            <img
+              src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=900"
+              onerror="this.onerror=null; this.src=gerarImagemFallback('Bolos Caseiros', 'Assados sob encomenda');"
+              alt="Bolo caseiro inteiro assado na padaria"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form onsubmit="enviarEncomendaWhatsApp(event)" class="rounded-2xl bg-papel border border-borda p-6 sm:p-8 shadow-sm space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-espresso">Solicitar Encomenda</h3>
+
+            <div>
+              <label for="encSabor" class="block text-[10px] font-extrabold uppercase tracking-wider text-argila mb-1.5">Escolha o Item</label>
+              <select id="encSabor" class="w-full px-3.5 py-3 rounded-lg bg-creme border border-borda text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-trigo">
+                <option value="Bolo Caseiro de Fubá (Inteiro)">Bolo Caseiro de Fubá (Inteiro)</option>
+                <option value="Bolo de Cenoura com Cobertura de Chocolate">Bolo de Cenoura com Cobertura de Chocolate</option>
+                <option value="Bolo de Laranja Fofinho (Inteiro)">Bolo de Laranja Fofinho (Inteiro)</option>
+                <option value="Bolo de Milho Cremoso (Inteiro)">Bolo de Milho Cremoso (Inteiro)</option>
+                <option value="Assadeira de Pão de Queijo Assado">Assadeira de Pão de Queijo Assado</option>
+                <option value="Salgados Variados">Salgados Variados</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="encQuando" class="block text-[10px] font-extrabold uppercase tracking-wider text-argila mb-1.5">Dia e Horário</label>
+                <input id="encQuando" type="text" required placeholder="Ex: Hoje às 17h" class="w-full px-3.5 py-3 rounded-lg bg-creme border border-borda text-xs sm:text-sm text-espresso focus:outline-none focus:border-trigo" />
+              </div>
+              <div>
+                <label for="encCliente" class="block text-[10px] font-extrabold uppercase tracking-wider text-argila mb-1.5">Seu Nome</label>
+                <input id="encCliente" type="text" required placeholder="Como podemos te chamar?" class="w-full px-3.5 py-3 rounded-lg bg-creme border border-borda text-xs sm:text-sm text-espresso focus:outline-none focus:border-trigo" />
+              </div>
+            </div>
+
+            <div>
+              <label for="encObs" class="block text-[10px] font-extrabold uppercase tracking-wider text-argila mb-1.5">Observação (Opcional)</label>
+              <input id="encObs" type="text" placeholder="Ex: Sem erva-doce, mais cobertura..." class="w-full px-3.5 py-3 rounded-lg bg-creme border border-borda text-xs sm:text-sm text-espresso focus:outline-none focus:border-trigo" />
+            </div>
+
+            <button type="submit" class="btn-brilho w-full py-3.5 px-5 rounded-lg bg-bordo hover:bg-bordoHover text-white text-xs font-extrabold uppercase tracking-[0.14em] cursor-pointer">
+              Combinar Encomenda no WhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LOCALIZAÇÃO -->
+  <section id="sec-localizacao" class="revelar max-w-5xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+      <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-trigo block">Onde Estamos</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">Venha tomar um café conosco em Mauá.</h2>
+          <p class="text-sm text-argila leading-relaxed">Atendimento acolhedor de bairro, pão saindo a todo instante e tudo o que você precisa para o dia a dia.</p>
+        </div>
+
+        <div class="space-y-4 border-t border-borda pt-5 text-sm">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-bordo shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <strong class="block text-espresso font-bold">Endereço</strong>
+              <span class="text-argila">Rua Filomena Raquel Cisoto Gonçalves, 97 — Mauá, SP</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-bordo shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <div>
+              <strong class="block text-espresso font-bold">Horário de Funcionamento</strong>
+              <span class="text-argila block">Segunda a Sábado: 06h00 às 21h00</span>
+              <span class="text-argila block">Domingos e Feriados: 06h30 às 13h00</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-bordo shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <div>
+              <strong class="block text-espresso font-bold">Pedidos &amp; Encomendas</strong>
+              <span class="text-argila">(11) 99999-9999 • Retirada no balcão ou entrega local</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Filomena+Raquel+Cisoto+Gonçalves,+97,+Mauá,+SP" target="_blank" rel="noopener noreferrer" class="btn-tatil inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-espresso hover:bg-bordo text-white text-xs font-bold uppercase tracking-wider">
+            Abrir no Google Maps
+          </a>
+          <button type="button" onclick="abrirWhatsAppDireto()" class="btn-tatil inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-borda hover:border-bordo text-espresso text-xs font-bold uppercase tracking-wider cursor-pointer">
+            Chamar no WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-borda bg-creme min-h-[300px] shadow-xs">
+        <iframe
+          title="Mapa Padaria e Mini-Mercado Canaã - Mauá, SP"
+          src="https://www.google.com/maps?q=Rua+Filomena+Raquel+Cisoto+Gonçalves,+97,+Mauá,+SP&output=embed"
+          class="w-full h-full min-h-[320px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-espresso text-white/80 py-10 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-xl font-bold text-white tracking-wide">Padaria e Mini-Mercado Canaã</span>
+        <p class="font-serif italic text-xs text-trigoSuave/80 mt-0.5">“O pão nosso de cada dia”</p>
+      </div>
+      <div class="text-xs text-white/60 space-y-1">
+        <p>Rua Filomena Raquel Cisoto Gonçalves, 97 — Mauá, SP</p>
+        <p>© <span id="anoAtual"></span> Padaria Canaã. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. BARRA MOBILE -->
+  <div id="barraMobileSacola" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-espresso text-white px-4 py-3 border-t border-white/10 flex items-center justify-between shadow-lg">
+    <div class="text-xs">
+      <span class="text-white/70 block text-[10px] uppercase tracking-wider">Sua Sacola</span>
+      <strong id="resumoMobileSacola" class="font-bold text-sm text-trigo">0 itens • R$ 0,00</strong>
+    </div>
+    <button type="button" onclick="abrirSacola()" class="px-4 py-2 rounded-lg bg-bordo text-white text-xs font-extrabold uppercase tracking-wider">Ver Pedido</button>
+  </div>
+
+  <!-- 9. GAVETA DA SACOLA -->
+  <div id="overlaySacola" onclick="fecharSacola()" class="fixed inset-0 bg-espresso/55 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="gavetaSacola" aria-label="Sacola de pedidos" class="gaveta-oculta fixed top-0 right-0 bottom-0 w-full max-w-md bg-papel z-50 shadow-2xl border-l border-borda flex flex-col transition-transform duration-300 ease-out">
+    <div class="px-5 py-4 border-b border-borda flex items-center justify-between bg-creme">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-trigo block">Pedido Rápido</span>
+        <h2 class="font-serif text-xl font-bold text-espresso">Sua Sacola Canaã</h2>
+      </div>
+      <button type="button" onclick="fecharSacola()" aria-label="Fechar sacola" class="w-9 h-9 rounded-full bg-papel border border-borda hover:border-bordo text-espresso flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+
+    <div id="listaItensSacola" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-borda bg-creme space-y-4">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="nomeClienteSacola" class="block text-[10px] font-extrabold uppercase tracking-wider text-argila mb-1">Seu Nome</label>
+          <input id="nomeClienteSacola" type="text" placeholder="Ex: Maria" class="w-full px-3 py-2 rounded-lg bg-papel border border-borda text-xs text-espresso focus:outline-none focus:border-trigo" />
+        </div>
+        <div>
+          <label for="tipoEntregaSacola" class="block text-[10px] font-extrabold uppercase tracking-wider text-argila mb-1">Retirada / Entrega</label>
+          <select id="tipoEntregaSacola" class="w-full px-3 py-2 rounded-lg bg-papel border border-borda text-xs text-espresso focus:outline-none focus:border-trigo">
+            <option value="Retirar no Balcão">Retirar no Balcão</option>
+            <option value="Entrega no Bairro">Entrega no Bairro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-xs font-semibold text-argila">Total estimado:</span>
+        <strong id="totalSacolaDisplay" class="font-serif text-2xl font-bold text-bordo">R$ 0,00</strong>
+      </div>
+
+      <button type="button" onclick="finalizarPedidoWhatsApp()" class="btn-brilho w-full py-3.5 px-5 rounded-lg bg-salvia hover:opacity-95 text-white text-xs font-extrabold uppercase tracking-[0.14em] cursor-pointer">
+        Enviar Pedido pelo WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- 10. MODAL DE PREÇOS (frios por 100g) -->
+  <div id="modalBalcao" onclick="if(event.target===this) fecharPainelBalcao()" class="fixed inset-0 bg-espresso/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-papel border border-borda rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-borda pb-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-trigo block">Tabela Rápida</span>
+          <h3 class="font-serif text-2xl font-bold text-espresso">Preços do Balcão</h3>
+        </div>
+        <button type="button" onclick="fecharPainelBalcao()" class="w-8 h-8 rounded-full bg-creme border border-borda text-espresso cursor-pointer">✕</button>
+      </div>
+      <div class="divide-y divide-borda text-sm">
+        <div class="py-2.5 flex justify-between"><span>Pão Francês (unidade aprox. 50g)</span><strong class="text-bordo">R$ 1,25</strong></div>
+        <div class="py-2.5 flex justify-between"><span>Queijo Mussarela Fatiado (100g)</span><strong class="text-bordo">R$ 4,49</strong></div>
+        <div class="py-2.5 flex justify-between"><span>Presunto Cozido sem Capa (100g)</span><strong class="text-bordo">R$ 3,29</strong></div>
+        <div class="py-2.5 flex justify-between"><span>Mortadela Tradicional / Ouro (100g)</span><strong class="text-bordo">R$ 2,99</strong></div>
+        <div class="py-2.5 flex justify-between"><span>Pão de Queijo Assado (unidade)</span><strong class="text-bordo">R$ 3,50</strong></div>
+        <div class="py-2.5 flex justify-between"><span>Bolo Caseiro Inteiro (Fubá / Laranja)</span><strong class="text-bordo">R$ 22,00</strong></div>
+      </div>
+      <p class="text-[11px] text-argila">* Valores sujeitos a alteração conforme pesagem exata no balcão.</p>
+    </div>
+  </div>
+
+  <div id="toastAviso" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-espresso text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Item adicionado à sacola!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
